@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forever Gear Finder</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Wowhead tooltips: we draw our own names and icons.
+      const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false }
+    </script>
+    <script src="https://wow.zamimg.com/js/tooltips.js" async></script>
+  </head>
+  <body>
+    <aside id="controls">
+      <h1>Forever Gear Finder</h1>
+
+      <section>
+        <div id="classes" role="radiogroup" aria-label="Class"></div>
+        <div class="row">
+          <div id="faction" class="segmented" role="radiogroup" aria-label="Faction">
+            <label><input type="radio" name="faction" value="A" /><span>Alliance</span></label>
+            <label><input type="radio" name="faction" value="H" /><span>Horde</span></label>
+          </div>
+          <label class="field">Level <input id="level" type="number" min="1" max="60" /></label>
+        </div>
+      </section>
+
+      <section>
+        <div class="head">
+          <h2>Stat weights</h2>
+          <button id="clear" type="button" class="link">Clear</button>
+        </div>
+        <div id="weights"></div>
+      </section>
+
+      <section>
+        <h2>Sources</h2>
+        <div id="kinds" class="checks"></div>
+      </section>
+
+      <section>
+        <div class="head">
+          <h2>Released raids</h2>
+          <span><button id="raids-all" type="button" class="link">All</button>
+            <button id="raids-none" type="button" class="link">None</button></span>
+        </div>
+        <p class="note">Includes quests and crafted items that depend on the raid.</p>
+        <div id="raids" class="checks one"></div>
+      </section>
+
+      <details>
+        <summary>Weapons</summary>
+        <div id="weapons" class="checks"></div>
+      </details>
+
+      <details>
+        <summary>Professions and quality</summary>
+        <p class="note">Items that only you can craft or wear are shown for the professions you tick.</p>
+        <div id="professions" class="checks"></div>
+        <label class="field">Minimum quality
+          <select id="quality">
+            <option value="1">Common</option>
+            <option value="2">Uncommon</option>
+            <option value="3">Rare</option>
+            <option value="4">Epic</option>
+          </select>
+        </label>
+      </details>
+
+      <section id="hidden"></section>
+    </aside>
+
+    <main id="results" aria-live="polite"></main>
+
+    <script src="data.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
