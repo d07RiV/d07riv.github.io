@@ -64,8 +64,14 @@
     cls: 1, level: 60, faction: 'A',
     weights: {}, // class ID -> {stat: weight}
     kinds: { unknown: false }, raids: {}, weapons: {}, professions: {}, quality: 1, dualWield: true, excluded: [],
+    released: [], // raids already ticked for being released; untick them and they stay off
     ...saved
   }
+  for (const [k, , released] of data.raids)
+    if (released && !state.released.includes(k)) {
+      state.raids[k] = true
+      state.released.push(k)
+    }
   const expanded = {} // slot and tab -> number of rows shown
   const tabs = {} // slot -> 'items' (default) or 'enchants'
 
