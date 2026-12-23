@@ -40,7 +40,7 @@
   ]
   const KINDS = {
     quest: 'Quests', dungeon: 'Dungeons', drop: 'Creature drops', world: 'World drops',
-    craft: 'Crafted', vendor: 'Vendors', rep: 'Reputation', pvp: 'PvP', event: 'Events', unknown: 'Unknown source'
+    craft: 'Crafted', vendor: 'Vendors', rep: 'Reputation', pvp: 'PvP', event: 'Events', other: 'Other', unknown: 'Unknown source'
   }
   const WEAPONS = {
     '2.0': 'Axes', '2.1': 'Two-handed axes', '2.4': 'Maces', '2.5': 'Two-handed maces', '2.7': 'Swords', '2.8': 'Two-handed swords',
@@ -341,7 +341,7 @@
   }
   const KIND_LABEL = {
     quest: 'Quest', dungeon: 'Dungeon', raid: 'Raid', drop: 'Drop', world: 'World', craft: 'Crafted',
-    vendor: 'Vendor', rep: 'Reputation', pvp: 'PvP', event: 'Event'
+    vendor: 'Vendor', rep: 'Reputation', pvp: 'PvP', event: 'Event', other: 'Other'
   }
 
   function badges(item) {
